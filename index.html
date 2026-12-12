@@ -226,7 +226,8 @@
   .finance{max-width:520px;margin:24px auto;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:15px;text-align:center}
   .finance b{display:block;color:#fff;font-size:1rem;margin-bottom:4px}
   .finance p{font-size:.85rem;color:var(--dim);margin:0 0 12px}
-  .fin-links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .fin-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:420px;margin:0 auto}
+  .fin-links a{display:block;text-align:center}
   .finance a{display:inline-block;padding:10px 18px;border-radius:999px;background:#fff;color:#141619;font-weight:600;font-size:.9rem;text-decoration:none}
 
   /* moving shower background */
