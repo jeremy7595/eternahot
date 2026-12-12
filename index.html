@@ -227,6 +227,23 @@
   .finance b{display:block;color:#fff;font-size:1rem;margin-bottom:4px}
   .finance p{font-size:.85rem;color:var(--dim);margin:0 0 12px}
   .finance a{display:inline-block;padding:10px 18px;border-radius:999px;background:#fff;color:#141619;font-weight:600;font-size:.9rem;text-decoration:none}
+
+  /* moving shower background */
+  .hero{background:#0C0B0D}
+  .hero-bg{position:absolute;inset:0;background:url('assets/hot-water.jpg') center/cover no-repeat;animation:kb 24s ease-in-out infinite alternate}
+  @keyframes kb{from{transform:scale(1)}to{transform:scale(1.08) translateY(-1.5%)}}
+  .fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .rain{position:absolute;inset:-20% 20% 0;opacity:.35;mix-blend-mode:screen;
+    background:repeating-linear-gradient(97deg,transparent 0 11px,rgba(255,255,255,.55) 11px 12px,transparent 12px 23px),
+               repeating-linear-gradient(93deg,transparent 0 17px,rgba(190,225,255,.45) 17px 18px,transparent 18px 31px);
+    background-size:100% 140px,100% 220px;-webkit-mask:radial-gradient(60% 75% at 50% 0,#000 35%,transparent 80%);mask:radial-gradient(60% 75% at 50% 0,#000 35%,transparent 80%);
+    animation:fall .9s linear infinite}
+  @keyframes fall{to{background-position:0 140px,0 220px}}
+  .steam{position:absolute;bottom:-30%;width:55%;height:70%;border-radius:50%;filter:blur(40px);background:radial-gradient(closest-side,rgba(255,255,255,.22),transparent);animation:rise 14s ease-in infinite}
+  .steam.s2{left:40%;animation-delay:-5s;animation-duration:17s}
+  .steam.s3{left:-10%;animation-delay:-10s}
+  @keyframes rise{0%{transform:translateY(0) scale(.8);opacity:0}25%{opacity:1}100%{transform:translateY(-110%) scale(1.3);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.hero-bg,.rain,.steam{animation:none}.steam{opacity:.5}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Plumber","name":"Eternahot Plumbing","url":"https://eternahot.com/","telephone":"+1-213-222-3457","email":"office@eternahot.com","image":"https://eternahot.com/assets/eternahot-logo.png","address":{"@type":"PostalAddress","streetAddress":"3415 S Sepulveda Blvd #1100","addressLocality":"Los Angeles","addressRegion":"CA","postalCode":"90034","addressCountry":"US"},"areaServed":[{"@type":"AdministrativeArea","name":"Los Angeles County"},{"@type":"AdministrativeArea","name":"Orange County"},{"@type":"AdministrativeArea","name":"Riverside County"},{"@type":"AdministrativeArea","name":"San Bernardino County"}],"priceRange":"$$","description":"Residential and commercial Rinnai tankless water heater installation, repair, and service by appointment across Southern California.","hasCredential":"CSLB #1150831, AZ ROC #368070","aggregateRating":{"@type":"AggregateRating","ratingValue":"5","reviewCount":"2","bestRating":"5","worstRating":"1"}}
@@ -260,6 +277,8 @@
 
 <main id="main">
 <section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="fx"><div class="rain"></div><div class="steam"></div><div class="steam s2"></div><div class="steam s3"></div></div>
   <div class="wrap hero-in">
     <img class="hero-logo" src="assets/eternahot-logo.png" alt="Eternahot — Hot Water Experts" width="1070" height="416">
     <div class="kicker">Southern California</div>
