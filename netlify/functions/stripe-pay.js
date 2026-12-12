@@ -18,8 +18,8 @@ export default async (req) => {
   const kind = (url.searchParams.get("kind") || "").toLowerCase();
   const isDispatch = kind === "dispatch";
   const nRaw = Number(String(dollars).replace(/[^0-9.]/g, ""));
-  // Diagnostic dispatch is always $275, even if the link amount was edited.
-  const n = isDispatch ? 275 : nRaw;
+  // Diagnostic dispatch is always $175, even if the link amount was edited.
+  const n = isDispatch ? 175 : nRaw;
   const cents = Math.round(n * 100);
   if (!Number.isFinite(n) || cents < 50) {
     return Response.redirect(isDispatch ? "https://eternahot.com/dispatch" : "https://eternahot.com/pay", 302);
