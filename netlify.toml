@@ -32,11 +32,6 @@
     Cache-Control = "no-cache, no-store, must-revalidate"
 
 [[redirects]]
-  from = "/check"
-  to = "/check.html"
-  status = 301
-
-[[redirects]]
   from = "/review"
   to = "/review.html"
   status = 200
@@ -68,5 +63,31 @@
 [[redirects]]
   from = "/diagnostic"
   to = "/#specials"
+  status = 302
+  force = true
+
+# Retired Dec 24 2026: the old quote page now lands on "What's going on?" on the home page.
+# To bring it back, restore /check -> /check.html (301) here and in _redirects.
+[[redirects]]
+  from = "/check"
+  to = "/#start"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/check.html"
+  to = "/#start"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/check-thanks"
+  to = "/#start"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/check-thanks.html"
+  to = "/#start"
   status = 302
   force = true
