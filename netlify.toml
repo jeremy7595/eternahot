@@ -51,12 +51,22 @@
   to = "/pay"
   status = 301
 
+# Retired Dec 24 2026: the old diagnostic payment page now lands on the home page prices.
+# To bring it back, restore the /dispatch (200) and /diagnostic (301) rules.
 [[redirects]]
   from = "/dispatch"
-  to = "/dispatch.html"
-  status = 200
+  to = "/#specials"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/dispatch.html"
+  to = "/#specials"
+  status = 302
+  force = true
 
 [[redirects]]
   from = "/diagnostic"
-  to = "/dispatch"
-  status = 301
+  to = "/#specials"
+  status = 302
+  force = true
